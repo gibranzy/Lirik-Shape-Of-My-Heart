@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape of My Heart - Auto Play</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at top center, #1a0b2e, #0d0d0d 50%, #0a0a1a 100%);
+            color: #e0e0e0; 
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 { color: #d8b4fe; font-size: 2rem; margin-bottom: 5px; }
+        h2 { color: #a78bfa; font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 30px; text-transform: uppercase; }
+
+        .lyric-line {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin: 12px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            color: #9ca3af;
+        }
+
+        .lyric-line.active {
+            opacity: 1;
+            transform: translateY(0);
+            color: #f3f4f6;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .highlight {
+            color: #f0abfc;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .section-title {
+            color: #7c3aed;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 25px;
+            margin-bottom: 8px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .section-title.active { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Shape of My Heart</h1>
+        <h2>Backstreet Boys</h2>
+        
+        <div id="lyricDisplay"></div>
+    </div>
+
+    <script>
+        // DATA LIRIK & TIMING (Jeda sudah disesuaikan dengan tempo lagu ~96 BPM)
+        // delay dalam milidetik (ms). 1000 ms = 1 detik
+        const lyricsData = [
+            { text: "[Break]", type: "title", delay: 500 },
+            { text: "I'm lookin' back on things I've done", delay: 2200 },
+            { text: "I never wanna play the same old part", delay: 2200 },
+            { text: "I'll keep you in the dark", delay: 1800 },
+            { text: "Now let me show you the shape of my heart", delay: 2500 },
+            
+            { text: "[Chorus]", type: "title", delay: 800 },
+            { text: "Looking back on the things I've done", delay: 1800 },
+            { text: "I was trying to be someone", delay: 1800 },
+            { text: "I played my part, kept you in the dark", delay: 2000 },
+            { text: "Now let me show you the shape of my heart", delay: 2200, isHighlight: true },
+            { text: "(Now let me show you the true shape of my heart!)", delay: 2500, isHighlight: true },
+            
+            { text: "Looking back on the things I've done", delay: 1800 },
+            { text: "I was trying to be someone", delay: 1800 },
+            { text: "I played my part, kept you in the dark", delay: 2000 },
+            { text: "Now let me show you the shape of my heart", delay: 2500, isHighlight: true },
+            
+            { text: "[Outro]", type: "title", delay: 1000 },
+            { text: "Show you the shape of my heart...", delay: 3000, isHighlight: true }
+        ];
+
+        // Langsung jalankan saat halaman dibuka
+        window.onload = function() {
+            setTimeout(startLyrics, 1000); // Tunggu 1 detik sebelum mulai
+        };
+
+        async function startLyrics() {
+            const display = document.getElementById('lyricDisplay');
+            display.innerHTML = '';
+
+            for (let i = 0; i < lyricsData.length; i++) {
+                const data = lyricsData[i];
+                await new Promise(resolve => setTimeout(resolve, data.delay));
+
+                const p = document.createElement('p');
+                
+                if (data.type === 'title') {
+                    p.className = 'section-title';
+                    p.innerText = data.text;
+                } else {
+                    p.className = 'lyric-line';
+                    if (data.isHighlight) {
+                        p.innerHTML = `<span class="highlight">${data.text}</span>`;
+                    } else {
+                        p.innerText = data.text;
+                    }
+                }
+                
+                display.appendChild(p);
+                
+                setTimeout(() => {
+                    p.classList.add('active');
+                    p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 50);
+            }
+        }
+    </script>
+</body>
+</html>
